@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Control Structures Assignment</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        .box {
+            border: 1px solid #cccccc;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>JavaScript Control Structures</h1>
+
+<div class="box">
+    <h2>1. Multiplication Table (1–10)</h2>
+    <pre id="tableOutput"></pre>
+</div>
+
+<div class="box">
+    <h2>2. Prime Number Check</h2>
+    <p id="primeOutput"></p>
+</div>
+
+<div class="box">
+    <h2>3. Sum of Numbers (1–100)</h2>
+    <p id="sumOutput"></p>
+</div>
+
+<div class="box">
+    <h2>4. Number Guessing Game (5 Attempts)</h2>
+    <p id="gameOutput"></p>
+</div>
+
+<script>
+/* ---------------------------------------------
+1️ Multiplication Table (FOR LOOP)
+----------------------------------------------*/
+
+let num = 7;
+let tableText = "";
+
+for (let i = 1; i <= 10; i++) {
+    tableText += num + " x " + i + " = " + (num * i) + "\n";
+}
+
+document.getElementById("tableOutput").innerText = tableText;
+
+
+/* ---------------------------------------------
+2️ Prime Number Check (IF + LOOP)
+----------------------------------------------*/
+
+let number = 13;
+let isPrime = true;
+
+if (number <= 1) {
+    isPrime = false;
+} else {
+    for (let i = 2; i < number; i++) {
+        if (number % i === 0) {
+            isPrime = false;
+            break; // exit loop early
+        }
+    }
+}
+
+if (isPrime) {
+    document.getElementById("primeOutput").innerText =
+        number + " is a Prime number";
+} else {
+    document.getElementById("primeOutput").innerText =
+        number + " is NOT a Prime number";
+}
+
+
+/* ---------------------------------------------
+3️ Sum of Numbers 1–100 (FOR LOOP)
+----------------------------------------------*/
+
+let sum = 0;
+
+for (let i = 1; i <= 100; i++) {
+    sum += i;
+}
+
+document.getElementById("sumOutput").innerText =
+    "Sum of numbers from 1 to 100 is: " + sum;
+
+
+/* ---------------------------------------------
+4️ Number Guessing Game (WHILE LOOP)
+----------------------------------------------*/
+
+let secretNumber = 5;
+let attempts = 0;
+let guessedCorrectly = false;
+
+while (attempts < 5) {
+    let guess = prompt("Guess the number (1–10):");
+    attempts++;
+
+    if (Number(guess) === secretNumber) {
+        guessedCorrectly = true;
+        alert("Correct! You guessed in " + attempts + " attempts.");
+        break;
+    } else {
+        alert("Wrong guess! Try again.");
+    }
+}
+
+if (!guessedCorrectly) {
+    document.getElementById("gameOutput").innerText =
+        "You failed! The correct number was " + secretNumber;
+} else {
+    document.getElementById("gameOutput").innerText =
+        "You guessed the number successfully!";
+}
+
+</script>
+
+</body>
+</html>
